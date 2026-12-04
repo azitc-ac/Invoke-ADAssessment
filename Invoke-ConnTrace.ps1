@@ -56,13 +56,13 @@
     Also write a self-contained HTML report next to the .etl.
 
 .EXAMPLE
-    .\Invoke-ConnTrace.ps1 -Target dc08 -AutoProbe -Html
+    .\Invoke-ConnTrace.ps1 -Target dc01 -AutoProbe -Html
 
 .EXAMPLE
     .\Invoke-ConnTrace.ps1 -Target fileserver01 -DurationSec 20 -IncludeDfs
 
 .EXAMPLE
-    .\Invoke-ConnTrace.ps1 -EtlPath .\ConnTrace_20261014_2200.etl -Target dc08 -Html
+    .\Invoke-ConnTrace.ps1 -EtlPath .\ConnTrace_20240101_120000.etl -Target dc01 -Html
 
 .NOTES
     AZITC - Alexander Zarenko IT Consulting

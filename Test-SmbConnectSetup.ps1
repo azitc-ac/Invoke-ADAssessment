@@ -61,7 +61,7 @@
     Emit compact JSON (one object per server) instead of console output.
 
 .EXAMPLE
-    .\Test-SmbConnectSetup.ps1 -Server dc08,dc02
+    .\Test-SmbConnectSetup.ps1 -Server dc01,dc02
 
 .EXAMPLE
     .\Test-SmbConnectSetup.ps1 -Server fileserver01 -Share Data -Verbose

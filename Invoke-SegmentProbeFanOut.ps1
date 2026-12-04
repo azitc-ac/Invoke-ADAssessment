@@ -47,7 +47,7 @@
         its own credential.
     The two forms can be mixed in the same array.
     Examples:
-      -Segments dc6,dc7
+      -Segments dc01,dc02
       -Segments @{ Name = 'HQ'; ComputerName = 'jump-hq' }, @{ Name = 'Branch-VLAN20'; ComputerName = 'jump-branch.contoso.com' }
 
 .PARAMETER Target
@@ -99,8 +99,8 @@
     comparison, once two or more results are present.
 
 .EXAMPLE
-    # Simple case: remote into dc6 and dc7 by name, no separate segment label.
-    .\Invoke-SegmentProbeFanOut.ps1 -Segments dc6,dc7 -Target dc6,dc7 -HtmlReport segment-diff.html
+    # Simple case: remote into dc01 and dc02 by name, no separate segment label.
+    .\Invoke-SegmentProbeFanOut.ps1 -Segments dc01,dc02 -Target dc01,dc02 -HtmlReport segment-diff.html
 
 .EXAMPLE
     # Segment label differs from the host remoted into, and/or needs its own credential.
