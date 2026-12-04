@@ -19,9 +19,8 @@
 
       B. Active reachability/timing probe to the ctldl.windowsupdate.com CTL
          URLs. Unreachable -> the engine will burn its full soft-fail timeout
-         here, which is exactly the LDAPS delay. Fast -> not the cause (this is
-         why the customer's DC2/DC3 are quick: they reach it or are configured
-         out).
+         here, which is exactly the LDAPS delay. Fast -> not the cause (a DC
+         that reaches it, or has auto-update configured off, binds quickly).
 
       C. -Capture (needs -DC, admin): the deterministic proof. Enables the CAPI2
          operational log, clears the CTL url cache to force a cold fetch, times
@@ -318,8 +317,8 @@ if ($Capture) {
         Write-Host ('  Server cert: {0}' -f $script:certInfo.Subject) -ForegroundColor DarkGray
         Write-Host ('  Cert chain : built={0}, status={1}' -f $script:certInfo.Built, $st) -ForegroundColor $cc
         if (-not $script:certInfo.Built) {
-            Write-Host '  => schannel would reject this cert by default - that was the earlier' -ForegroundColor Yellow
-            Write-Host '     "server unavailable". Fix the chain (trust/validity), then LDAPS works.' -ForegroundColor Yellow
+            Write-Host '  => schannel would reject this cert by default - a normal bind then fails' -ForegroundColor Yellow
+            Write-Host '     with "server unavailable". Fix the chain (trust/validity), then LDAPS works.' -ForegroundColor Yellow
         }
     }
     elseif ($bindMs -lt 0) {

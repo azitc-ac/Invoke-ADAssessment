@@ -108,7 +108,7 @@
     ports. When greater than 0 (default 10) the dynamic-RPC check runs; the
     number is only used to step through a CONFIGURED wide RPC range when one is
     found in the registry (how many points across that range to test). The
-    unrestricted case no longer samples arbitrary ports - it uses the DCOM/RPC
+    unrestricted case does not sample arbitrary ports - it uses the DCOM/RPC
     reachability call described above.
 
 .PARAMETER Json

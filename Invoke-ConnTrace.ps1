@@ -231,7 +231,7 @@ foreach ($name in $shorts) {
     # DNS failure: a response FOR THIS TARGET's name carrying a real resolution
     # failure code. Not "QueryStatus != 0" - the DNS-Client provider emits many
     # events whose QueryStatus means other things (e.g. 87 = INVALID_PARAMETER),
-    # which is not a lookup failure and falsely flagged a healthy target.
+    # which is not a lookup failure and must not flag a healthy target.
     $dnsFailCodes = '9003','9501','9002','9701','9719','1460','10060','11001','11002','11004'
     $dnsFail = @($dns | Where-Object {
         $_.Props['QueryName'] -and ($_.Props['QueryName'] -match [regex]::Escape($name)) -and

@@ -11,7 +11,7 @@
       2. Purges the current Kerberos ticket cache (unless -KeepTickets), so a
          fresh TGS must be requested. This is what makes the first access slow.
       3. Measures a bare TCP connect to 445 (DNS + TCP only).
-      4. Measures the full connect via WNetAddConnection2 (DNS + TCP + SMB
+      4. Measures the full connect via the SMB redirector (DNS + TCP + SMB
          negotiate + session setup/auth + tree connect) = COLD.
       5. Reads 'klist': a fresh cifs/<server> (or host/<server>) ticket means
          Kerberos was used. Detection is locale-proof - it matches the SPN
@@ -22,7 +22,7 @@
       Cold ~ Warm, both fast        -> healthy
       Cold >> Warm (large delta)    -> first-contact / TGS acquisition is slow,
                                        i.e. the KDC/DC that issues the ticket is
-                                       slow (same DC group as slow LDAP 389?)
+                                       slow (compare LDAP 389 with Test-LdapsBind)
       both slow                     -> server/network path, not a cold-cache effect
       success but no Kerberos ticket-> NTLM fallback (silent - explains why users
                                        never raise a CIFS ticket)
@@ -88,9 +88,9 @@ param(
 )
 
 # Establish the session through the SMB redirector via net.exe - exactly the
-# path a real user/app takes. (WNetAddConnection2 was tried first but returns
-# ERROR_BAD_NET_NAME under the MPR on non-domain-joined / AAD-joined clients,
-# while net use and the redirector work - so the API would mis-measure reality.)
+# path a real user/app takes. (Not WNetAddConnection2: under the MPR it returns
+# ERROR_BAD_NET_NAME on non-domain-joined / AAD-joined clients, while net use
+# and the redirector work - so the API would mis-measure reality.)
 # The ~40 ms process overhead is negligible against the signal we look for
 # (hundreds of ms to ~15 s). Win32 error codes are parsed from "System error N".
 function Connect-Share([string] $Remote) {
@@ -306,7 +306,7 @@ if ($ntlmHits.Count -gt 0) {
 elseif ($tgsSlow.Count -gt 0) {
     Write-Host ('  {0} server(s): the cost is the first contact, not steady state.' -f $tgsSlow.Count) -ForegroundColor Yellow
     Write-Host '  Kerberos works; the delay is acquiring the ticket from the KDC. Compare' -ForegroundColor Yellow
-    Write-Host '  against the slow LDAP-389 group - likely the same DCs.' -ForegroundColor Yellow
+    Write-Host '  with Test-LdapsBind.ps1 - DCs slow on LDAP 389 point to the same cause.' -ForegroundColor Yellow
 }
 elseif ($ok.Count -gt 0) {
     Write-Host '  SMB connection setup is healthy (Kerberos, no slow first contact).' -ForegroundColor Green

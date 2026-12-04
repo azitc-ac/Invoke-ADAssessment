@@ -69,8 +69,8 @@ $counters = @(
 
 # Pick each counter out by name. Do NOT apply one unit to all of them -
 # Available MBytes is in MB, Working Set is in bytes and Handle Count is a
-# plain count. Dividing everything by 1MB is what produced a handle count
-# of zero in an earlier version of this check.
+# plain count. Dividing everything by 1MB would turn the handle count into
+# zero.
 function Get-Sample {
     param(
         [object[]] $Samples,

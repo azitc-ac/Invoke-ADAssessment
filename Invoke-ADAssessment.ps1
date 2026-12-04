@@ -134,7 +134,7 @@ function Get-BiText {
 }
 
 # Resolves an ACE's IdentityReference to its SID and checks it against a well-known-SID
-# allowlist. Comparing by SID instead of by localized/display name (the previous approach)
+# allowlist. Comparing by SID instead of by localized/display name
 # avoids both false positives (a non-English "Domain Admins" translation not matching an
 # English name list) and false negatives (a same-named group elsewhere matching by name alone).
 # An identity that can't be resolved to a SID is treated as NOT known (safe default: report it
